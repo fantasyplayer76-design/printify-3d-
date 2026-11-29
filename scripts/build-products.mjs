@@ -93,7 +93,7 @@ function renderShopCatalog(src,products,categories,assets,lang){
  src=src.replace('<div class="grid">','<div class="grid" id="products">');
  src=src.replace('</head>','<style>.phone-stand-card img{object-fit:contain!important;background:#f4f0e8}.filters a[aria-current="true"]{background:#f3e6d3;border-color:rgba(166,76,66,.55)}</style></head>');
  const filterScript='<script>(function(){var nav=document.querySelector(".filters");if(!nav)return;nav.addEventListener("click",function(event){var link=event.target.closest("[data-category-filter]");if(!link)return;event.preventDefault();var selected=link.getAttribute("data-category-filter");nav.querySelectorAll("[data-category-filter]").forEach(function(item){item.removeAttribute("aria-current")});link.setAttribute("aria-current","true");document.querySelectorAll(".grid article[data-category]").forEach(function(card){card.hidden=selected!=="all"&&card.getAttribute("data-category")!==selected})})})();</script>';
- if(!src.includes('data-category-filter'))src=src.replace('</body>',filterScript+'</body>');
+ if(!src.includes('id="shop-category-filter"'))src=src.replace('</body>',filterScript.replace('<script>','<script id="shop-category-filter">')+'</body>');
  const description=ar?"تسوق "+rows.length+" منتجًا متاحًا من PRINTFY 3D في القاهرة. شاهد صور المنتجات وتفاصيلها وأسعارها بالجنيه المصري.":"Browse "+rows.length+" available 3D-printed products from PRINTFY 3D in Cairo. View product photos, details and EGP prices.";
  src=src.replace(/<meta name="description" content="[^"]*">/i,'<meta name="description" content="'+esc(description)+'">')
    .replace(/(<meta property="og:description" content=")[^"]*(")/i,"$1"+esc(description)+"$2")
