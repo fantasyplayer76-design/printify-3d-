@@ -203,3 +203,6 @@ body>main .card img{border-radius:var(--pf-radius-inner) var(--pf-radius-inner) 
 @media(prefers-reduced-motion:reduce){
   :where(.site-header button,.mobile-bottom-nav button,#cartDrawer button,.pdp-header a) svg{transition:none}
 }
+
+/* Keep storefront sections available if an animation observer fails or is blocked. */
+body .fade-up{opacity:1!important;transform:none!important}
