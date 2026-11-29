@@ -661,7 +661,7 @@
 <section id="shopReviews" class="section border-b ink-line hidden" aria-labelledby="shopReviewsTitle"><div class="max-w-6xl mx-auto px-5 sm:px-6"><h2 id="shopReviewsTitle" class="section-title text-center mb-5" data-i18n="testimonialsEyebrow">Customer reviews</h2><div id="shopReviewGrid" class="grid md:grid-cols-3 gap-4"></div></div></section>
 <section id="shop" class="section">
   <div class="max-w-6xl mx-auto px-5 sm:px-6">
-    <h2 class="section-title" data-i18n="shopSectionTitle">From the Workshop</h2>
+    <h2 id="shopHeading" tabindex="-1" class="section-title" data-i18n="shopSectionTitle">From the Workshop</h2>
     <p class="section-sub mb-7" data-i18n="shopSub">Ready-made pieces, typically printed within 24–72 hours.</p>
     <div id="productSearchWrap">
       <label id="productSearchLabel" class="sr-only" for="productSearch" data-i18n="productSearchLabel">Search products</label>
@@ -1128,7 +1128,8 @@
         <button id="cartBack" type="button" class="text-xs underline sub" data-i18n="cartEdit">Edit cart</button>
       </div>
       <label class="block"><span class="field-label block mb-1" data-i18n="ckNameLabel">Full name *</span><input id="ckName" autocomplete="name" maxlength="120" aria-describedby="checkoutError" data-i18n-placeholder="ckNamePh" placeholder="Full name" aria-label="Full name" class="field" required aria-required="true"></label>
-      <label class="block"><span class="field-label block mb-1" data-i18n="ckMobileLabel">Mobile number *</span><input id="ckMobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="checkoutError" data-i18n-placeholder="ckMobilePh" placeholder="Mobile number (e.g. 01012345678)" aria-label="Mobile number" class="field" required aria-required="true"></label>
+      <label class="block"><span class="field-label block mb-1" data-i18n="ckMobileLabel">Mobile number *</span><input id="ckMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{11}" aria-describedby="checkoutError ckMobileHint" data-i18n-placeholder="ckMobilePh" placeholder="Mobile number (11 digits)" class="field" required aria-required="true">
+      <p id="ckMobileHint" class="text-xs sub -mt-2" data-i18n="ckMobileHint">Enter 11 digits, e.g. 01012345678.</p></label>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label class="block"><span class="field-label block mb-1" data-i18n="ckGovernorateLabel">Governorate *</span><input id="ckGovernorate" data-i18n-placeholder="ckGovPh" placeholder="Choose a governorate above" aria-label="Governorate" class="field" readonly required aria-required="true"></label>
         <label class="block"><span class="field-label block mb-1" data-i18n="ckAddressLabel">Street / area *</span><input id="ckAddress" autocomplete="address-line1" data-i18n-placeholder="ckAddressPh" placeholder="Street / area" aria-label="Street or area" class="field" required aria-required="true"></label>
@@ -1400,9 +1401,9 @@
     transferAmountSummary:{en:"Pay now: {due} · Order total: {total} · Remaining: {balance}",ar:"المطلوب الآن: {due} · إجمالي الطلب: {total} · المتبقي: {balance}"}, transferChooseWallet:{en:"Choose InstaPay or Vodafone Cash above to activate these transfer amounts.",ar:"اختار إنستاباي أو فودافون كاش بالأعلى لتفعيل مبلغ التحويل."}, checkoutProofTitle:{en:"Payment transfer details and proof",ar:"بيانات التحويل وإثبات الدفع"}, checkoutProofInstructions:{en:"Transfer the amount shown above, then attach your payment screenshot before placing the order.",ar:"حوّل المبلغ الموضح بالأعلى ثم أرفق صورة التحويل قبل تأكيد الطلب."}, checkoutProofWallet:{en:"Payment account",ar:"حساب التحويل"}, checkoutProofChoose:{en:"Choose payment screenshot (required)",ar:"اختر صورة إثبات الدفع (مطلوب)"}, checkoutProofLimit:{en:"PNG, JPG or WebP · maximum 5 MB",ar:"PNG أو JPG أو WebP · بحد أقصى 5 ميجا"}, checkoutProofOpen:{en:"Open InstaPay",ar:"افتح إنستاباي"}, checkoutProofNoFile:{en:"Attach the payment screenshot before placing your order.",ar:"أرفق صورة التحويل قبل تأكيد الطلب."}, checkoutAddressDetails:{en:"Enter your building, floor and apartment number.",ar:"اكتب رقم المبنى والدور ورقم الشقة."}, checkoutProofBadFile:{en:"Choose a PNG, JPG or WebP image up to 5 MB.",ar:"اختر صورة PNG أو JPG أو WebP حتى 5 ميجا."},
     orderWaBtn:{en:"Continue on WhatsApp",ar:"كمّل على واتساب"}, orderShopMore:{en:"Continue shopping",ar:"كمّل تسوق"},
     toastView:{en:"View cart",ar:"عرض العربة"},
-    ckNameLabel:{en:"Full name *",ar:"الاسم بالكامل *"}, ckMobileLabel:{en:"Mobile number *",ar:"رقم الموبايل *"},
+    ckNameLabel:{en:"Full name *",ar:"الاسم بالكامل *"}, ckMobileLabel:{en:"Mobile number *",ar:"رقم الموبايل *"}, ckMobileHint:{en:"Enter 11 digits, e.g. 01012345678.",ar:"اكتب رقم موبايل مصري من ١١ رقمًا، مثل 01012345678."},
     ckGovernorateLabel:{en:"Governorate *",ar:"المحافظة *"}, ckAddressLabel:{en:"Street / area *",ar:"الشارع / المنطقة *"}, ckNotesLabel:{en:"Delivery notes (optional)",ar:"ملاحظات التوصيل (اختياري)"},
-    ckNamePh:{en:"Full name",ar:"الاسم بالكامل"}, ckMobilePh:{en:"Mobile number (e.g. 01012345678)",ar:"رقم الموبايل (مثال: 01012345678)"},
+    ckNamePh:{en:"Full name",ar:"الاسم بالكامل"}, ckMobilePh:{en:"Mobile number (11 digits)",ar:"رقم الموبايل (١١ رقمًا)"},
     ckGovPh:{en:"Choose a governorate above",ar:"اختر المحافظة أعلاه"}, ckAddressPh:{en:"Street / area",ar:"الشارع / المنطقة"},
     ckBuildingPh:{en:"Building number",ar:"رقم المبنى"}, ckFloorPh:{en:"Floor",ar:"الدور"}, ckAptPh:{en:"Apartment number",ar:"رقم الشقة"}, ckBuildingLabel:{en:"Building *",ar:"المبنى *"}, ckFloorLabel:{en:"Floor *",ar:"الدور *"}, ckAptLabel:{en:"Apartment *",ar:"الشقة *"},
     ckNotesPh:{en:"Delivery notes (optional)",ar:"ملاحظات التوصيل (اختياري)"}, ckMoreDetails:{en:"Add apartment or delivery notes (optional)",ar:"أضف رقم الشقة أو ملاحظات التوصيل (اختياري)"}, checkoutProofPending:{en:"Payment screenshot received — your payment is awaiting review.",ar:"تم استلام صورة التحويل — الدفع في انتظار المراجعة."}, receiptHelp:{en:"Questions about your order?",ar:"عندك سؤال عن طلبك؟"}, receiptWhatsApp:{en:"Message PRINTFY on WhatsApp",ar:"راسل PRINTFY على واتساب"}, receiptEmail:{en:"Email PRINTFY",ar:"راسل PRINTFY بالبريد"},
@@ -2067,7 +2068,7 @@
   function openWhatsApp(url){ try{ window.open(url, '_blank', 'noopener,noreferrer'); }catch(e){} }   // may be blocked on mobile: the confirmation always shows a visible WhatsApp button too
   function markInvalid(el, on){ if(on) el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid'); }
   document.querySelectorAll('.field').forEach(el => el.addEventListener('input', () => markInvalid(el,false)));
-  function validPhone(p){ const d = p.replace(/\D/g,''); return /^[0-9+\s-]{7,20}$/.test(p) && d.length >= 7 && d.length <= 15; }
+  function validPhone(p){ return /^\d{11}$/.test(String(p).trim()); }
   const MSG = {
     network:{en:"We couldn’t confirm whether your order went through. Your cart is saved. Retry safely or contact us on WhatsApp.", ar:"لم نتمكن من تأكيد ما إذا كان طلبك قد تم. عربتك محفوظة. أعد المحاولة بأمان أو تواصل معنا على واتساب."},
     generic:{en:"Something went wrong placing the order. Please try again or message us on WhatsApp.", ar:"حصل خطأ أثناء إرسال الطلب. جرّب تاني أو تواصل معنا على واتساب."},
@@ -2174,7 +2175,7 @@
     </div>`;
     const overlay = $('receiptOverlay'), returnFocus = document.activeElement; overlay.classList.remove('hidden'); overlay.classList.add('flex'); overlay.setAttribute('aria-hidden','false');
     document.body.classList.add('receipt-open'); syncLock();
-    const close = () => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); overlay.setAttribute('aria-hidden','true'); document.body.classList.remove('receipt-open'); syncLock(); if(returnFocus && returnFocus.focus) returnFocus.focus(); };
+    const close = () => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); overlay.setAttribute('aria-hidden','true'); document.body.classList.remove('receipt-open'); syncLock(); if(cartOpen) closeCart(); goTo('shop'); const shopHeading=$('shopHeading'); if(shopHeading) shopHeading.focus({preventScroll:true}); else if(returnFocus && returnFocus.focus && returnFocus.offsetParent!==null) returnFocus.focus(); };
     $('receiptClose').addEventListener('click', close); $('receiptContinue').addEventListener('click', close);
     $('receiptPrint').addEventListener('click', () => window.print());
     const receiptProofSubmit=$('receiptProofSubmit'); if(receiptProofSubmit) receiptProofSubmit.addEventListener('click',()=>onProofSubmit(receiptProofSubmit));
@@ -2405,7 +2406,7 @@
     const mobile = $('ckMobile').value.trim();
     ['ckName','ckMobile'].forEach(id => markInvalid($(id), false));
     if(name.length < 2){ markInvalid($('ckName'), true); setCheckoutMsg('error', lang==='ar' ? 'اكتب اسمك.' : 'Please enter your name.'); $('ckName').focus(); return; }
-    if(!validPhone(mobile)){ markInvalid($('ckMobile'), true); setCheckoutMsg('error', lang==='ar' ? 'اكتب رقم موبايل صحيح.' : 'Please enter a valid mobile number.'); $('ckMobile').focus(); return; }
+    if(!validPhone(mobile)){ markInvalid($('ckMobile'), true); setCheckoutMsg('error', lang==='ar' ? 'اكتب رقم موبايل مصري صحيح من ١١ رقمًا.' : 'Enter a valid 11-digit Egyptian mobile number.'); $('ckMobile').focus(); return; }
     const addressPartIds=['ckBuilding','ckFloor','ckApartment'];
     const missingAddressPart=addressPartIds.map(id=>$(id)).find(el=>!el.value.trim());
     if(missingAddressPart){markInvalid(missingAddressPart,true);setCheckoutMsg('error',T('checkoutAddressDetails'));missingAddressPart.focus();missingAddressPart.scrollIntoView({block:'center',behavior:'smooth'});return;}
