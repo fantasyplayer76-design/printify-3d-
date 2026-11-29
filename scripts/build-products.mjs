@@ -89,7 +89,7 @@ function renderShopCatalog(src,products,categories,assets,lang){
  const order={gaming:0,figures:1,accessories:2,incense:3,masks:4,personalized:5};
  const filterRows=[{slug:"all",name:ar?"كل المنتجات":"All products"},...categories.slice().sort((x,y)=>(order[x.slug]??99)-(order[y.slug]??99)).map(c=>({slug:c.slug,name:ar?(c.name_ar||c.name_en):c.name_en}))];
  const filterMarkup='<nav class="filters" aria-label="'+(ar?"فئات المتجر":"Shop categories")+'">'+filterRows.map((c,i)=>'<a href="#products" data-category-filter="'+esc(c.slug)+'"'+(i===0?' aria-current="true"':'')+'>'+esc(c.name)+'</a>').join("")+'</nav>';
- src=src.replace(/<nav class="filters" aria-label="Shop categories">[\\s\\S]*?<\\/nav>/,filterMarkup);
+ src=src.replace(/<nav class="filters" aria-label="Shop categories">[\s\S]*?<\/nav>/,filterMarkup);
  src=src.replace('<div class="grid">','<div class="grid" id="products">');
  src=src.replace('</head>','<style>.phone-stand-card img{object-fit:contain!important;background:#f4f0e8}.filters a[aria-current="true"]{background:#f3e6d3;border-color:rgba(166,76,66,.55)}</style></head>');
  const filterScript='<script>(function(){var nav=document.querySelector(".filters");if(!nav)return;nav.addEventListener("click",function(event){var link=event.target.closest("[data-category-filter]");if(!link)return;event.preventDefault();var selected=link.getAttribute("data-category-filter");nav.querySelectorAll("[data-category-filter]").forEach(function(item){item.removeAttribute("aria-current")});link.setAttribute("aria-current","true");document.querySelectorAll(".grid article[data-category]").forEach(function(card){card.hidden=selected!=="all"&&card.getAttribute("data-category")!==selected})})})();</script>';
