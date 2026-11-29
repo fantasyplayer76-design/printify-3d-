@@ -1458,7 +1458,7 @@
       const alt = `${(prod[lang] && prod[lang].name) || ''} — ${lang==='ar' ? 'طباعة ثلاثية الأبعاد من PRINTFY 3D' : '3D printed by PRINTFY 3D'}`;
       const loading = prioritize ? 'eager' : 'lazy';
       const priority = prioritize ? ' fetchpriority="high"' : '';
-      const objectFit = fit === 'contain' ? 'contain' : 'cover';
+      const objectFit = (fit === 'contain' || prod.slug === 'phone-stand') ? 'contain' : 'cover';
       return `<img src="${esc(src)}" alt="${esc(alt)}" width="640" height="640" loading="${loading}" decoding="async"${priority} class="${imgClass || ''}" style="width:100%; height:100%; object-fit:${objectFit};" onerror="this.hidden=true;this.style.display='none';this.nextElementSibling.classList.remove('hidden');"><span class="media-fallback hidden" aria-hidden="true">${iconSvg(prod.icon, iconSize)}</span>`;
     }
     return iconSvg(prod.icon, iconSize);
