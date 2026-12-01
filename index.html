@@ -1149,10 +1149,10 @@
         </div>
       </fieldset>
       <fieldset id="transferPlanField" class="mt-3">
-        <legend class="field-label" data-i18n="transferPlanTitle">Choose transfer amount</legend>
+        <legend id="paymentPlanTitle" class="field-label">Choose how much to pay</legend>
         <div class="grid gap-2 mt-2">
-          <label class="pay-opt"><input type="radio" name="transferPlan" id="transferFull" value="full" checked><span><strong data-i18n="transferFull">Pay the full order total</strong><small data-i18n="transferFullHint">Includes delivery</small></span></label>
-          <label class="pay-opt"><input type="radio" name="transferPlan" id="transferHalf" value="half"><span><strong data-i18n="transferHalf">Pay a 50% deposit</strong><small data-i18n="transferHalfHint">The other half is due on delivery</small></span></label>
+          <label class="pay-opt"><input type="radio" name="transferPlan" id="transferFull" value="full" checked><span><strong id="transferFullLabel">Pay the full order total</strong><small id="transferFullHint">Includes delivery</small></span></label>
+          <label class="pay-opt"><input type="radio" name="transferPlan" id="transferHalf" value="half"><span><strong id="transferHalfLabel">Pay a 50% deposit</strong><small id="transferHalfHint">The other half is due on delivery</small></span></label>
         </div>
         <p id="transferAmountSummary" class="text-sm font-semibold p-3 mt-2 rounded-lg border ink-line" role="status" aria-live="polite"></p>
       </fieldset>
@@ -1360,7 +1360,7 @@
     customColorPh:{en:"e.g. black, white, red",ar:"مثلاً: أسود، أبيض، أحمر"},
     chargesTitle:{en:"Customization charges",ar:"رسوم التخصيص"},
     chargesSub:{en:"Base prices stay low — these apply only to work that takes extra time.",ar:"الأسعار الأساسية بسيطة — دي بس للشغل اللي بياخد وقت إضافي."},
-    codDepositWhy:{en:"A 50% deposit applies only to custom orders or product totals above EGP 300; otherwise pay the full product total on delivery.",ar:"يُطبق مقدم 50٪ على الطلبات المخصصة أو إجمالي المنتجات فوق 300 جنيه فقط؛ وإلا يُدفع إجمالي المنتجات عند الاستلام."},
+    codDepositWhy:{en:"For custom orders or product totals above EGP 300, a 50% deposit is required. Otherwise, you can choose a 50% deposit or pay in full on delivery.",ar:"يلزم مقدم 50٪ للطلبات المخصصة أو إجمالي المنتجات فوق 300 جنيه. وفي غير ذلك يمكنك اختيار مقدم 50٪ أو الدفع بالكامل عند الاستلام."},
     deliveryFeeTitle:{en:"Delivery fees by area",ar:"رسوم التوصيل حسب المنطقة"},
     deliveryFeeTodo:{en:"Choose your governorate to see the flat delivery fee; it is included in the order total.",ar:"اختر المحافظة لمعرفة رسوم التوصيل الثابتة؛ وهي مضافة إلى إجمالي الطلب."},
     testimonialsEyebrow:{en:"Customer words",ar:"آراء العملاء"},
@@ -1393,6 +1393,13 @@
     payTitle:{en:"Payment method",ar:"طريقة الدفع"},
     payCodT:{en:"Cash on delivery",ar:"الدفع عند الاستلام"}, payCodD:{en:"50% deposit only for custom orders or product totals above EGP 300; otherwise pay on delivery",ar:"مقدم 50٪ للطلبات المخصصة أو إجمالي المنتجات فوق 300 جنيه فقط؛ وإلا يُدفع المبلغ عند الاستلام"},
     payIpT:{en:"InstaPay",ar:"إنستاباي"}, payVfT:{en:"Vodafone Cash",ar:"فودافون كاش"}, payVfD:{en:"Choose full payment or a 50% deposit; then upload your transfer screenshot.",ar:"اختار دفع كامل المبلغ أو مقدم 50٪، ثم ارفع لقطة التحويل."}, cartStepsVf:{en:"Place your order, pay the selected amount by Vodafone Cash, and upload the transfer screenshot.",ar:"أرسل طلبك، وادفع المبلغ الذي اخترته بفودافون كاش، ثم ارفع لقطة التحويل."}, payIpD:{en:"Choose full payment or a 50% deposit; then upload your transfer screenshot.",ar:"اختار دفع كامل المبلغ أو مقدم 50٪، ثم ارفع لقطة التحويل."},
+    checkoutPlanTitle:{en:"Choose your payment amount",ar:"اختر مبلغ الدفع"},
+    codFullLabel:{en:"Pay the full order total on delivery",ar:"ادفع إجمالي الطلب بالكامل عند الاستلام"},
+    codFullHint:{en:"No deposit; the full total is due on delivery",ar:"بدون مقدم؛ الإجمالي بالكامل مستحق عند الاستلام"},
+    codHalfLabel:{en:"Pay a 50% deposit before production",ar:"ادفع مقدم 50٪ قبل التصنيع"},
+    codHalfHint:{en:"The remaining half is due on delivery",ar:"النصف المتبقي مستحق عند الاستلام"},
+    codFullSummary:{en:"Full total due on delivery: {total}",ar:"الإجمالي بالكامل مستحق عند الاستلام: {total}"},
+    codHalfSummary:{en:"50% deposit due before production: {due} · Remaining for delivery: {balance}",ar:"مقدم 50٪ مستحق قبل التصنيع: {due} · المتبقي عند الاستلام: {balance}"},
     transferPlanTitle:{en:"Transfer amount for InstaPay / Vodafone Cash",ar:"مبلغ التحويل عبر إنستاباي أو فودافون كاش"},
     transferFull:{en:"Pay the full order total",ar:"ادفع إجمالي الطلب بالكامل"},
     transferFullHint:{en:"Includes delivery",ar:"يشمل التوصيل"},
@@ -1406,7 +1413,7 @@
     ckNamePh:{en:"Full name",ar:"الاسم بالكامل"}, ckMobilePh:{en:"Mobile number (11 digits)",ar:"رقم الموبايل (١١ رقمًا)"},
     ckGovPh:{en:"Choose a governorate above",ar:"اختر المحافظة أعلاه"}, ckAddressPh:{en:"Street / area",ar:"الشارع / المنطقة"},
     ckBuildingPh:{en:"Building number",ar:"رقم المبنى"}, ckFloorPh:{en:"Floor",ar:"الدور"}, ckAptPh:{en:"Apartment number",ar:"رقم الشقة"}, ckBuildingLabel:{en:"Building *",ar:"المبنى *"}, ckFloorLabel:{en:"Floor *",ar:"الدور *"}, ckAptLabel:{en:"Apartment *",ar:"الشقة *"},
-    ckNotesPh:{en:"Delivery notes (optional)",ar:"ملاحظات التوصيل (اختياري)"}, ckMoreDetails:{en:"Add apartment or delivery notes (optional)",ar:"أضف رقم الشقة أو ملاحظات التوصيل (اختياري)"}, checkoutProofPending:{en:"Payment screenshot received — your payment is awaiting review.",ar:"تم استلام صورة التحويل — الدفع في انتظار المراجعة."}, receiptHelp:{en:"Questions about your order?",ar:"عندك سؤال عن طلبك؟"}, receiptWhatsApp:{en:"Message PRINTFY on WhatsApp",ar:"راسل PRINTFY على واتساب"}, receiptEmail:{en:"Email PRINTFY",ar:"راسل PRINTFY بالبريد"},
+    ckNotesPh:{en:"Delivery notes (optional)",ar:"ملاحظات التوصيل (اختياري)"}, ckMoreDetails:{en:"Add apartment or delivery notes (optional)",ar:"أضف رقم الشقة أو ملاحظات التوصيل (اختياري)"}, checkoutProofPending:{en:"Payment screenshot received — your payment is awaiting review.",ar:"تم استلام صورة التحويل — الدفع في انتظار المراجعة."}, receiptHelp:{en:"Questions about your order?",ar:"عندك سؤال عن طلبك؟"}, receiptWhatsApp:{en:"Message PRINTFY on WhatsApp",ar:"راسل PRINTFY على واتساب"}, receiptConfirmWhatsApp:{en:"Confirm this order on WhatsApp",ar:"أكد هذا الطلب على واتساب"}, receiptEmail:{en:"Email PRINTFY",ar:"راسل PRINTFY بالبريد"},
     instapayBtn:{en:"Pay via InstaPay",ar:"ادفع عبر إنستاباي"},
     cartNote:{en:"Choose Cash on delivery, InstaPay or Vodafone Cash above. We'll confirm your order on WhatsApp either way.", ar:"اختار الدفع عند الاستلام أو إنستاباي أو فودافون كاش فوق. هنأكد طلبك على واتساب في الحالتين."},
     cartStepsIp:{en:"Step 1: Place your order. Step 2: Pay with InstaPay and upload your screenshot.",ar:"الخطوة 1: أرسل طلبك. الخطوة 2: ادفع عبر إنستاباي وارفع لقطة الشاشة."},
@@ -1893,12 +1900,8 @@
     $('cartStepsNote').classList.toggle('hidden', !details);
     $('cartStepsNote').textContent = selectedMethod() !== 'cod' ? T(selectedWallet()==='vodafone' ? 'cartStepsVf' : 'cartStepsIp') : T('cartStepsNote');
     const codSelected = selectedMethod() === 'cod';
-    const depositRequired = codDepositRequired();
-    const codDeposit = cartTotal() * 0.5;
     const depositNote = $('codDepositNote');
-    depositNote.textContent = T(depositRequired ? 'codDepositDetail' : 'codNoDepositDetail')
-      .replace('{deposit}', fmt(codDeposit))
-      .replace('{balance}', fmt(depositRequired ? cartTotal() - codDeposit : cartTotal()));
+    depositNote.textContent = T('codDepositWhy');
     depositNote.classList.toggle('hidden', !details || !codSelected);
     $('cartNote').classList.toggle('hidden', !details);
     $('cartCheckoutLabel').textContent = details ? T('cartCheckoutBtn') : T('cartContinueBtn');
@@ -2125,13 +2128,13 @@
   const P = k => PAY[k][getLang()];
   const RECEIPT_TEXT = {
     title:{en:'ORDER RECEIPT',ar:'إيصال الطلب'}, order:{en:'Order',ar:'رقم الطلب'}, total:{en:'ORDER TOTAL',ar:'إجمالي الطلب'},
-    payNow:{en:'PAYMENT SENT FOR REVIEW',ar:'المبلغ المحول للمراجعة'}, remaining:{en:'Remaining on delivery',ar:'المتبقي عند الاستلام'},
+    payNow:{en:'PAYMENT SENT FOR REVIEW',ar:'المبلغ المحول للمراجعة'}, codDepositDue:{en:'50% DEPOSIT DUE BEFORE PRODUCTION',ar:'مقدم 50٪ مستحق قبل التصنيع'}, codOnDelivery:{en:'DUE ON DELIVERY',ar:'مستحق عند الاستلام'}, deliveryFee:{en:'Delivery fee',ar:'رسوم التوصيل'}, remaining:{en:'Remaining on delivery',ar:'المتبقي عند الاستلام'},
     depositPaid:{en:'50% DEPOSIT CONFIRMED',ar:'تم تأكيد مقدم 50٪'},
     received:{en:'Thank you! Your order is in.',ar:'شكراً لك! استلمنا طلبك.'}, orderReceived:{en:'Order received',ar:'تم استلام الطلب'},
     receivedBody:{en:"Next: upload your transfer screenshot so we can verify payment. Your order is not marked paid until we review it.",ar:'الخطوة التالية: ارفع صورة التحويل لمراجعة الدفع. لن يتم تسجيل الطلب كمدفوع إلا بعد مراجعة الإيصال.'}, codReceivedBody:{en:"We’ve received your order. We’ll confirm delivery details shortly.",ar:'وصلنا طلبك وسنؤكد معك تفاصيل التوصيل قريباً.'}, uploadProof:{en:"Upload transfer proof",ar:"ارفع إثبات التحويل"},
     printReceipt:{en:'Print / Save receipt',ar:'طباعة / حفظ الإيصال'},
     placed:{en:'ORDER PLACED',ar:'تم استلام الطلب'}, paid:{en:'PAYMENT CONFIRMED',ar:'تم تأكيد الدفع'},
-    pending:{en:'PAYMENT PENDING',ar:'في انتظار تأكيد الدفع'}, cod:{en:'Cash on delivery',ar:'الدفع عند الاستلام'}, instapay:{en:'InstaPay',ar:'إنستاباي'}, vodafone:{en:'Vodafone Cash',ar:'فودافون كاش'},
+    pending:{en:'PAYMENT PENDING',ar:'في انتظار تأكيد الدفع'}, depositPending:{en:'DEPOSIT TO BE CONFIRMED',ar:'في انتظار تأكيد المقدم'}, cod:{en:'Cash on delivery',ar:'الدفع عند الاستلام'}, instapay:{en:'InstaPay',ar:'إنستاباي'}, vodafone:{en:'Vodafone Cash',ar:'فودافون كاش'},
     thanks:{en:'THANK YOU',ar:'شكراً لك'}, close:{en:'Continue shopping',ar:'كمّل التسوق'},
     qty:{en:'Qty',ar:'الكمية'}, subtotal:{en:'Items',ar:'المنتجات'},
   };
@@ -2149,7 +2152,7 @@
     const amountDue = Number(data.amountDue ?? total) || 0;
     const remaining = Math.max(0,total-amountDue);
     const depositConfirmed = isPaid && data.plan === 'half' && remaining > 0;
-    const state = depositConfirmed ? RT('depositPaid') : isPaid ? RT('paid') : method !== 'cod' ? RT('pending') : RT('placed');
+    const state = depositConfirmed ? RT('depositPaid') : isPaid ? RT('paid') : method==='cod'&&data.plan==='half' ? RT('depositPending') : method !== 'cod' ? RT('pending') : RT('placed');
     const rows = items.map((item,index) => `<div class="receipt-row" style="--row-index:${Math.min(index,7)}"><span>${esc(item.qty)} × ${esc(item.name)}</span><span>${fmt(item.price * item.qty)}</span></div>`).join('');
     const dialog = $('receiptDialog');
     dialog.innerHTML = `<div class="receipt-machine" dir="${lang==='ar'?'rtl':'ltr'}">
@@ -2157,17 +2160,18 @@
       <div id="receiptPaper">
       <button id="receiptClose" type="button" class="icon-btn" aria-label="${lang==='ar'?'إغلاق':'Close'}" style="position:absolute;top:.45rem;inset-inline-end:.45rem;width:34px;height:34px;background:#fff;">×</button>
       <p class="text-center text-[11px] tracking-[.24em] font-semibold sub mb-2">PRINTFY 3D · CAIRO</p>
-      <div class="receipt-confirmation ${method==='cod'?'receipt-confirmation-cod':'receipt-confirmation-transfer'}" role="status"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full" style="background:rgba(255,255,255,.12);color:#f3a089;">${ICON_CHECK}</span><span class="receipt-status-pill">${RT('orderReceived')}</span><span class="receipt-success-mark" aria-hidden="true">${ICON_CHECK}</span><h3>${RT('received')}</h3><p>${method==='cod'?RT('codReceivedBody'):data.proofSubmitted?T('checkoutProofPending'):RT('receivedBody')}</p></div>
+      <div class="receipt-confirmation ${method==='cod'?'receipt-confirmation-cod':'receipt-confirmation-transfer'}" role="status"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full" style="background:rgba(255,255,255,.12);color:#f3a089;">${ICON_CHECK}</span><span class="receipt-status-pill">${RT('orderReceived')}</span><span class="receipt-success-mark" aria-hidden="true">${ICON_CHECK}</span><h3>${RT('received')}</h3><p>${method==='cod'?(data.plan==='half'?T('codHalfHint'):RT('codReceivedBody')):data.proofSubmitted?T('checkoutProofPending'):RT('receivedBody')}</p></div>
       <hr class="receipt-rule"><h2 id="receiptTitle" class="text-center text-2xl font-extrabold tracking-wide">${RT('title')}</h2>
       <p class="text-center text-xs sub mt-2">${RT('order')}: <strong dir="ltr">${esc(data.number || '')}</strong></p>
       <p class="text-center text-[11px] font-bold mt-3" style="color:${isPaid?'var(--ok)':method==='instapay'?'#946200':'var(--brand-text)'}">${data.proofSubmitted?T('checkoutProofPending'):state}</p>
       <hr class="receipt-rule">${rows || `<p class="text-sm sub text-center">${esc(RT('subtotal'))}</p>`}
       <hr class="receipt-rule"><div class="receipt-row font-extrabold"><span>${RT('total')}</span><span class="receipt-price-count" data-count-up="${total}" aria-label="${esc(fmt(total))}">0 ${cur()}</span></div>
-      <div class="receipt-row text-sm font-bold"><span>${RT('payNow')}</span><span class="receipt-price-count" data-count-up="${amountDue}" aria-label="${esc(fmt(amountDue))}">0 ${cur()}</span></div>
+      ${Number.isFinite(Number(data.deliveryFee))?'<div class="receipt-row text-sm"><span>'+RT('deliveryFee')+'</span><span>'+fmt(Number(data.deliveryFee))+'</span></div>':''}
+      <div class="receipt-row text-sm font-bold"><span>${method==='cod'?(data.plan==='half'?RT('codDepositDue'):RT('codOnDelivery')):RT('payNow')}</span><span class="receipt-price-count" data-count-up="${amountDue}" aria-label="${esc(fmt(amountDue))}">0 ${cur()}</span></div>
       ${remaining>0?`<div class="receipt-row text-sm"><span>${RT('remaining')}</span><span>${fmt(remaining)}</span></div>`:''}
       <div class="receipt-row text-xs sub"><span>${method==='vodafone'?RT('vodafone'):method==='instapay'?RT('instapay'):RT('cod')}</span><span></span></div>
       <hr class="receipt-rule"><p class="text-center font-extrabold text-xl tracking-wide mt-5">${RT('thanks')}</p><div class="receipt-barcode" aria-hidden="true"></div>
-      <section class="receipt-contact-card"><p class="font-bold mb-2">${T('receiptHelp')}</p><a href="https://wa.me/${WHATSAPP_ORDER}?text=${encodeURIComponent((lang==='ar'?'استفسار عن الطلب ':'Question about order ')+(data.number||''))}" target="_blank" rel="noopener noreferrer">${T('receiptWhatsApp')}</a><a href="mailto:printify3d.eg@gmail.com">${T('receiptEmail')}</a></section>
+      <section class="receipt-contact-card"><p class="font-bold mb-2">${T('receiptHelp')}</p><a href="${esc(data.whatsappUrl||('https://wa.me/'+WHATSAPP_ORDER+'?text='+encodeURIComponent((lang==='ar'?'استفسار عن الطلب ':'Question about order ')+(data.number||''))))}" target="_blank" rel="noopener noreferrer">${data.whatsappUrl?T('receiptConfirmWhatsApp'):T('receiptWhatsApp')}</a><a href="mailto:printify3d.eg@gmail.com">${T('receiptEmail')}</a></section>
       ${method!=='cod'&&!isPaid&&!data.proofSubmitted?`<section id="receiptProofUploadCard" class="proof-upload-card space-y-3 mt-5" aria-labelledby="receiptProofTitle"><div><p id="receiptProofTitle" class="field-label mb-1">${RT('uploadProof')}</p><p class="text-sm sub">${P('uploadHint')}</p></div><input id="receiptProofFile" type="file" accept="image/png,image/jpeg,image/webp" class="proof-file-input" aria-label="${RT('uploadProof')}" aria-describedby="receiptProofError"><div class="proof-preview hidden" aria-live="polite"><img alt=""><p class="text-sm"><span class="sub">${P('selectedFile')}:</span> <strong></strong></p></div><p id="receiptProofError" role="alert" aria-live="assertive" class="hidden text-sm font-medium" style="color:var(--brand-text);"></p><p data-proof-success role="status" class="hidden text-sm font-semibold" style="color:var(--ok);"></p><button id="receiptProofSubmit" type="button" class="btn-primary btn-lg w-full" data-number="${esc(data.number||'')}">${P('submit')}</button></section>`:''}
       <button id="receiptPrint" type="button" class="btn-outline btn-lg w-full mt-3 receipt-action">${RT('printReceipt')}</button>
       <button id="receiptContinue" type="button" class="btn-outline btn-lg w-full mt-3 receipt-action">${RT('close')}</button>
@@ -2349,11 +2353,23 @@
   function selectedPlan(){ const r=document.querySelector('input[name="transferPlan"]:checked'); return r && r.value === 'half' ? 'half' : 'full'; }
   function syncTransferPlan(){
     const field=$('transferPlanField'); if(!field) return;
-    const transfer=selectedMethod() !== 'cod'; field.disabled=!transfer; field.classList.remove('hidden');
+    const cod=selectedMethod()==='cod', required=cod&&codDepositRequired();
+    field.disabled=false; field.classList.remove('hidden');
+    const full=$('transferFull'),half=$('transferHalf');
+    if(required&&!half.checked) half.checked=true;
+    full.disabled=required;
+    $('paymentPlanTitle').textContent=T('checkoutPlanTitle');
+    $('transferFullLabel').textContent=cod?T('codFullLabel'):T('transferFull');
+    $('transferFullHint').textContent=cod?T('codFullHint'):T('transferFullHint');
+    $('transferHalfLabel').textContent=cod?T('codHalfLabel'):T('transferHalf');
+    $('transferHalfHint').textContent=cod?T('codHalfHint'):T('transferHalfHint');
     const fee=Number.isFinite(selectedDelivery.fee)?selectedDelivery.fee:0;
-    const total=cartTotal()+fee, due=selectedPlan()==='half'?Math.round(total*50)/100:total;
+    const total=cartTotal()+fee;
+    const due=selectedPlan()==='half'?Math.round(total/2):total;
     const summary=$('transferAmountSummary');
-    if(summary) summary.textContent=transfer?T('transferAmountSummary').replace('{due}',fmt(due)).replace('{total}',fmt(total)).replace('{balance}',fmt(Math.max(0,total-due))):T('transferChooseWallet');
+    if(summary) summary.textContent=cod
+      ? (selectedPlan()==='half'?T('codHalfSummary'):T('codFullSummary')).replace('{due}',fmt(due)).replace('{total}',fmt(total)).replace('{balance}',fmt(Math.max(0,total-due)))
+      : T('transferAmountSummary').replace('{due}',fmt(due)).replace('{total}',fmt(total)).replace('{balance}',fmt(Math.max(0,total-due)));
     const proof=$('checkoutProofSection'),account=$('checkoutProofAccount'),open=$('checkoutProofOpen');if(proof)proof.classList.toggle('hidden',!transfer);if(account)account.textContent=selectedWallet()==='vodafone'?VODAFONE_NUMBER:INSTAPAY_HANDLE;if(open){open.classList.toggle('hidden',selectedWallet()==='vodafone');open.href=INSTAPAY_LINK;}
   }
   const CHECKOUT_KEY_STORAGE = 'printify3d_checkout_request';
@@ -2433,7 +2449,7 @@
       items: ids.map(id => ({ product_id: Number(id), qty: cart[id] })),
       client_request_id: keyForCart(),
       payment_method: method,          // 'cod' | 'instapay' | 'vodafone'
-      payment_plan: method === 'cod' ? 'full' : selectedPlan(), // the server computes the payable amount
+      payment_plan: selectedPlan(), // COD can also request a 50% deposit
     };
 
     const btn = this;
@@ -2442,6 +2458,7 @@
     setCheckoutMsg(null, '');
     const checkoutCartSnapshot = {...cart};
     let confirmedOrderNumber = null;
+    let confirmedOrderReceipt = null;
     try{
       const r = await postFn('create-order', payload, 25000);
       if(r.ok && r.data.order_number){
@@ -2478,19 +2495,20 @@
         const orderLabel=lang==='ar'?'رقم الطلب':'Order';
         const lines=Array.isArray(d.items)&&d.items.length?d.items.map(it=>String(it.name||'Item')+' x'+it.qty+' - '+(Number(it.price)*Number(it.qty))+' EGP'):ids.map(id=>{const p=products.find(x=>x.id===id);return p?p[lang].name+' x'+cart[id]:'Item x'+cart[id];});
         const productSubtotal=Array.isArray(d.items)&&d.items.length?d.items.reduce((sum,it)=>sum+(Number(it.price)||0)*(Number(it.qty)||0),0):(d.subtotal!=null&&Number.isFinite(Number(d.subtotal))?Number(d.subtotal):cartTotal());
-        const depositDue=method==='cod'&&(productSubtotal>300||ids.some(id=>products.some(p=>p.id===id&&p.customizable)));
-        const depositAmount=depositDue?productSubtotal*0.5:0;
-        codPaymentLines=method==='cod'?[...(depositDue?[lang==='ar'?'مقدم مطلوب (50٪): '+fmt(depositAmount):'Required deposit (50%): '+fmt(depositAmount),lang==='ar'?'المتبقي عند الاستلام: '+fmt(productSubtotal-depositAmount):'Remaining product balance due on delivery: '+fmt(productSubtotal-depositAmount)]:[lang==='ar'?'لا يلزم مقدم؛ إجمالي المنتجات مستحق عند الاستلام: '+fmt(productSubtotal):'No deposit required; full product total due on delivery: '+fmt(productSubtotal)]),lang==='ar'?'رسوم التوصيل: '+fmt(deliveryAmount)+' (مضافة إلى الإجمالي أعلاه)':'Delivery fee: '+fmt(deliveryAmount)+' (included in the total above)']:[];
+        const depositDue=method==='cod'&&(selectedPlan()==='half'||productSubtotal>300||ids.some(id=>products.some(p=>p.id===id&&p.customizable)));
+        const depositAmount=depositDue?Math.round(Number(d.grand_total||0)/2):0;
+        codPaymentLines=method==='cod'?[...(depositDue?[lang==='ar'?'مقدم 50٪ مطلوب قبل التصنيع: '+fmt(depositAmount):'50% deposit due before production: '+fmt(depositAmount),lang==='ar'?'المتبقي عند الاستلام: '+fmt(Number(d.grand_total||0)-depositAmount):'Remaining balance due on delivery: '+fmt(Number(d.grand_total||0)-depositAmount)]:[lang==='ar'?'الإجمالي بالكامل مستحق عند الاستلام: '+fmt(d.grand_total):'Full order total due on delivery: '+fmt(d.grand_total)])]:[];
         const waText=[waLabel,'',orderLabel+': '+d.order_number,'',...lines,...nameWa,'',(lang==='ar'?'إجمالي المنتجات: ':'Products subtotal: ')+fmt(Number.isFinite(Number(d.subtotal))?Number(d.subtotal):productSubtotal),(lang==='ar'?'رسوم التوصيل: ':'Delivery fee: ')+fmt(deliveryAmount),(lang==='ar'?'الإجمالي شامل التوصيل: ':'Total including delivery: ')+fmt(d.grand_total),...codPaymentLines].join('\\n');
         const waUrl='https://wa.me/'+WHATSAPP_ORDER+'?text='+encodeURIComponent(waText);
         const receiptItems=Array.isArray(d.items)&&d.items.length?d.items:ids.map(id=>{const p=products.find(x=>x.id===id);return p?{name:p[lang].name,qty:cart[id],price:p.price}:{name:'Item',qty:cart[id],price:0};});
-        // 2) Show the confirmation + clear the cart (only now that the order really exists)
+        // Show a stable receipt first; the customer can open the order-specific WhatsApp link from it.
+        const codAmountDue=selectedPlan()==='half'?Math.round(Number(d.grand_total||0)/2):Number(d.grand_total)||0;
+        const codReceipt={number:String(d.order_number),items:receiptItems,total:Number(d.grand_total)||0,amountDue:codAmountDue,plan:selectedPlan(),deliveryFee:deliveryAmount,method:'cod',whatsappUrl:waUrl};
+        confirmedOrderReceipt=codReceipt;
         lastOrder = { number: String(d.order_number), url: waUrl };
         cart = {}; cartStep = 'cart'; cartNotice = ''; clearCheckoutKey(); saveCart(); updateCartBadge(); renderCart();
         $('cartBody').scrollTo({top:0});
-        // 3) Only then try to open WhatsApp. If it's blocked/fails, the confirmation already has the button.
-        openWhatsApp(waUrl);
-        showReceipt({number:String(d.order_number),items:receiptItems,total:Number(d.grand_total)||0,method:'cod'},false);
+        showReceipt(codReceipt,false);
         return;
       }
       // ---- Failures: the cart is left untouched so the customer can fix and retry ----
@@ -2524,9 +2542,10 @@
             : `Transfer order ${confirmedOrderNumber} already exists but is not paid. Complete the building, floor and apartment fields, choose your screenshot, then press Place Order again to reopen this same order without creating a duplicate.`);
         }
       } else if(confirmedOrderNumber){
-        // The server confirmed COD; never tell the customer the request failed.
-        cart = {}; cartStep = 'cart'; cartNotice = ''; clearCheckoutKey(); saveCart();
-        setCheckoutMsg('success', lang==='ar' ? `تم استلام طلبك رقم ${confirmedOrderNumber}. لو لم يظهر التأكيد، تواصل معنا على واتساب.` : `Order ${confirmedOrderNumber} was received. If the confirmation didn’t appear, contact us on WhatsApp.`);
+        // The server confirmed COD; recover the receipt if a later UI operation failed.
+        cart = {}; cartStep = 'cart'; cartNotice = ''; clearCheckoutKey(); saveCart(); updateCartBadge(); renderCart();
+        if(confirmedOrderReceipt){ try{showReceipt(confirmedOrderReceipt,false);}catch(receiptError){console.error('Receipt recovery failed',receiptError);setCheckoutMsg('success',lang==='ar'?`تم استلام الطلب ${confirmedOrderNumber}.`:`Order ${confirmedOrderNumber} was received.`);} }
+        else setCheckoutMsg('success', lang==='ar' ? `تم استلام طلبك رقم ${confirmedOrderNumber}. لو لم يظهر التأكيد، تواصل معنا على واتساب.` : `Order ${confirmedOrderNumber} was received. If the confirmation didn’t appear, contact us on WhatsApp.`);
       } else {
         // Keep the details screen visible and explain the timeout at the top of the drawer.
         surfaceCheckoutError(M('network')); // the persisted request key makes retry safe
