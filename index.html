@@ -2353,7 +2353,7 @@
   function selectedPlan(){ const r=document.querySelector('input[name="transferPlan"]:checked'); return r && r.value === 'half' ? 'half' : 'full'; }
   function syncTransferPlan(){
     const field=$('transferPlanField'); if(!field) return;
-    const cod=selectedMethod()==='cod', required=cod&&codDepositRequired();
+    const cod=selectedMethod()==='cod', transfer=!cod, required=cod&&codDepositRequired();
     field.disabled=false; field.classList.remove('hidden');
     const full=$('transferFull'),half=$('transferHalf');
     if(required&&!half.checked) half.checked=true;
