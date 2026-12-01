@@ -49,6 +49,56 @@
   ],
   "redirects": [
     {
+      "source": "/ar/shop/name-stands/",
+      "destination": "/ar/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/shop/name-stands",
+      "destination": "/ar/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/name-stands/",
+      "destination": "/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/name-stands",
+      "destination": "/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/custom-name-stands/",
+      "destination": "/ar/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/custom-name-stands",
+      "destination": "/ar/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-name-stands/",
+      "destination": "/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-name-stands",
+      "destination": "/shop/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/",
+      "destination": "/?lang=ar",
+      "permanent": true
+    },
+    {
+      "source": "/ar",
+      "destination": "/?lang=ar",
+      "permanent": true
+    },
+    {
       "source": "/shop/custom-name-stand",
       "destination": "/shop/",
       "permanent": true
