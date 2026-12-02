@@ -1178,7 +1178,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
   </div>
 
   <div id="cartBody" class="flex-1 overflow-y-auto px-5 py-4" style="position:relative;">
-    <div id="cartItems" class="space-y-4"></div><div class="delivery-estimate-card my-5"><h3 class="font-semibold mb-2" data-i18n="deliveryEstimatorTitle">Check delivery by governorate</h3><div data-delivery-estimator></div></div>
+    <div id="cartItems" class="space-y-4"></div><div id="cartDeliveryEstimator" class="delivery-estimate-card my-5"><h3 class="font-semibold mb-2" data-i18n="deliveryEstimatorTitle">Check delivery by governorate</h3><div data-delivery-estimator></div></div>
 
     <div id="checkoutFields" class="hidden mt-6 pt-5 border-t ink-line space-y-3"><p id="checkoutDeliveryFeeSummary" class="text-sm sub p-3 rounded-lg border ink-line" role="status" aria-live="polite">Choose a governorate to calculate delivery.</p>
       <div class="flex items-center justify-between">
@@ -1213,6 +1213,14 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
           <label class="pay-opt"><input type="radio" name="transferPlan" id="transferHalf" value="half"><span><strong id="transferHalfLabel">Pay a 50% deposit</strong><small id="transferHalfHint">The other half is due on delivery</small></span></label>
         </div>
         <p id="transferAmountSummary" class="text-sm font-semibold p-3 mt-2 rounded-lg border ink-line" role="status" aria-live="polite"></p>
+      </fieldset>
+      <fieldset id="codDepositWalletField" class="hidden proof-upload-card space-y-2" aria-labelledby="codDepositWalletTitle">
+        <legend id="codDepositWalletTitle" class="field-label" data-i18n="codDepositWalletTitle">Choose a wallet for the 50% deposit</legend>
+        <p class="text-sm sub" data-i18n="codDepositWalletHint">Pay the deposit now and upload its screenshot. The remaining balance is due in cash on delivery.</p>
+        <div class="grid gap-2">
+          <label class="pay-opt"><input type="radio" name="codDepositWallet" value="instapay" checked><span><strong>InstaPay</strong><small data-i18n="codDepositWalletPay">Pay the deposit and upload proof</small></span></label>
+          <label class="pay-opt"><input type="radio" name="codDepositWallet" value="vodafone"><span><strong>Vodafone Cash</strong><small data-i18n="codDepositWalletPay">Pay the deposit and upload proof</small></span></label>
+        </div>
       </fieldset>
       <section id="checkoutProofSection" class="hidden proof-upload-card space-y-3" aria-labelledby="checkoutProofTitle"><p id="checkoutProofTitle" class="field-label mb-1" data-i18n="checkoutProofTitle">Payment transfer details and proof</p><p class="text-sm sub" data-i18n="checkoutProofInstructions">Transfer the amount shown above, then attach your payment screenshot before placing the order.</p><p class="rounded-xl border ink-line p-3"><strong data-i18n="checkoutProofWallet">Payment account</strong>: <b id="checkoutProofAccount" dir="ltr"></b></p><a id="checkoutProofOpen" class="btn-outline inline-flex" href="https://ipn.eg/S/marwanmaro36/instapay/60PlFm" target="_blank" rel="noopener noreferrer" data-i18n="checkoutProofOpen">Open InstaPay</a><label for="checkoutProofFile" class="field-label" data-i18n="checkoutProofChoose">Choose payment screenshot (required)</label><input id="checkoutProofFile" type="file" accept="image/png,image/jpeg,image/webp" class="proof-file-input" aria-describedby="checkoutProofHint checkoutProofError"><p id="checkoutProofHint" class="text-xs sub" data-i18n="checkoutProofLimit">PNG, JPG or WebP · maximum 5 MB</p><div id="checkoutProofPreview" class="proof-preview hidden" aria-live="polite"><img id="checkoutProofPreviewImage" alt=""><p class="text-sm"><strong id="checkoutProofFileName"></strong></p></div><p id="checkoutProofError" class="hidden text-sm font-semibold" role="alert" aria-live="assertive"></p></section>
       <p id="codDepositNote" class="deposit-notice" data-i18n="codDepositWhy" role="note">A 50% deposit applies only to custom orders or product totals above EGP 300; otherwise pay the full product total on delivery.</p>
@@ -1429,7 +1437,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     customColorPh:{en:"e.g. black, white, red",ar:"مثلاً: أسود، أبيض، أحمر"},
     chargesTitle:{en:"Customization charges",ar:"رسوم التخصيص"},
     chargesSub:{en:"Base prices stay low — these apply only to work that takes extra time.",ar:"الأسعار الأساسية بسيطة — دي بس للشغل اللي بياخد وقت إضافي."},
-    codDepositWhy:{en:"For custom orders or product totals above EGP 300, a 50% deposit is required. Otherwise, you can choose a 50% deposit or pay in full on delivery.",ar:"يلزم مقدم 50٪ للطلبات المخصصة أو إجمالي المنتجات فوق 300 جنيه. وفي غير ذلك يمكنك اختيار مقدم 50٪ أو الدفع بالكامل عند الاستلام."},
+    codDepositWhy:{en:"Custom orders or product totals above EGP 300 require a 50% deposit. Choose InstaPay or Vodafone Cash for the deposit and upload proof; the balance is due in cash on delivery.",ar:"تتطلب الطلبات المخصصة أو إجمالي المنتجات فوق 300 جنيه مقدم 50٪. اختر إنستاباي أو فودافون كاش للمقدم وارفع إثبات التحويل؛ والباقي نقداً عند الاستلام."},
     deliveryFeeTitle:{en:"Delivery fees by area",ar:"رسوم التوصيل حسب المنطقة"},
     deliveryFeeTodo:{en:"Choose your governorate to see the flat delivery fee; it is included in the order total.",ar:"اختر المحافظة لمعرفة رسوم التوصيل الثابتة؛ وهي مضافة إلى إجمالي الطلب."},
     testimonialsEyebrow:{en:"Customer words",ar:"آراء العملاء"},
@@ -1466,9 +1474,14 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     codFullLabel:{en:"Pay the full order total on delivery",ar:"ادفع إجمالي الطلب بالكامل عند الاستلام"},
     codFullHint:{en:"No deposit; the full total is due on delivery",ar:"بدون مقدم؛ الإجمالي بالكامل مستحق عند الاستلام"},
     codHalfLabel:{en:"Pay a 50% deposit before production",ar:"ادفع مقدم 50٪ قبل التصنيع"},
-    codHalfHint:{en:"The remaining half is due on delivery",ar:"النصف المتبقي مستحق عند الاستلام"},
+    codHalfHint:{en:"Pay 50% now by InstaPay or Vodafone Cash; the balance is due in cash on delivery.",ar:"ادفع 50٪ الآن بإنستاباي أو فودافون كاش؛ والباقي نقداً عند الاستلام."},
+    codDepositWalletTitle:{en:"Choose a wallet for the 50% deposit",ar:"اختر المحفظة لدفع مقدم 50٪"},
+    codDepositWalletHint:{en:"Pay the deposit now and upload its screenshot. The remaining balance is due in cash on delivery.",ar:"ادفع المقدم الآن وارفع صورة التحويل. باقي المبلغ يُدفع نقداً عند الاستلام."},
+    codDepositWalletPay:{en:"Pay the deposit and upload proof",ar:"ادفع المقدم وارفع إثبات التحويل"},
+    codDepositProofTitle:{en:"Deposit transfer details and proof",ar:"بيانات تحويل المقدم وإثبات الدفع"},
+    codDepositSteps:{en:"Pay the 50% deposit by your selected wallet and upload the screenshot. Pay the balance in cash when your order arrives.",ar:"ادفع مقدم 50٪ بالمحفظة المختارة وارفع صورة التحويل. ادفع الباقي نقداً عند وصول الطلب."},
     codFullSummary:{en:"Full total due on delivery: {total}",ar:"الإجمالي بالكامل مستحق عند الاستلام: {total}"},
-    codHalfSummary:{en:"50% deposit due before production: {due} · Remaining for delivery: {balance}",ar:"مقدم 50٪ مستحق قبل التصنيع: {due} · المتبقي عند الاستلام: {balance}"},
+    codHalfSummary:{en:"50% deposit by wallet: {due} · Balance due in cash on delivery: {balance}",ar:"مقدم 50٪ بالمحفظة: {due} · الباقي نقداً عند الاستلام: {balance}"},
     transferPlanTitle:{en:"Transfer amount for InstaPay / Vodafone Cash",ar:"مبلغ التحويل عبر إنستاباي أو فودافون كاش"},
     transferFull:{en:"Pay the full order total",ar:"ادفع إجمالي الطلب بالكامل"},
     transferFullHint:{en:"Includes delivery",ar:"يشمل التوصيل"},
@@ -1486,8 +1499,8 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     instapayBtn:{en:"Pay via InstaPay",ar:"ادفع عبر إنستاباي"},
     cartNote:{en:"Choose Cash on delivery, InstaPay or Vodafone Cash above. We'll confirm your order on WhatsApp either way.", ar:"اختار الدفع عند الاستلام أو إنستاباي أو فودافون كاش فوق. هنأكد طلبك على واتساب في الحالتين."},
     cartStepsIp:{en:"Step 1: Place your order. Step 2: Pay with InstaPay and upload your screenshot.",ar:"الخطوة 1: أرسل طلبك. الخطوة 2: ادفع عبر إنستاباي وارفع لقطة الشاشة."},
-    cartStepsNote:{en:"We confirm any required deposit on WhatsApp before production; the remaining amount is due on delivery.", ar:"نؤكد أي مقدم مطلوب عبر واتساب قبل بدء التصنيع، ويُدفع المبلغ المتبقي عند الاستلام."},
-    codDepositDetail:{en:"A 50% deposit of {deposit} is required because this is a custom order or the product total exceeds EGP 300. Pay the remaining {balance} on delivery; we confirm deposit details on WhatsApp. Delivery is charged separately.",ar:"يلزم مقدم 50٪ بقيمة {deposit} لأن الطلب مخصص أو إجمالي المنتجات يتجاوز 300 جنيه. يُدفع المبلغ المتبقي {balance} عند الاستلام، ونؤكد تفاصيل المقدم عبر واتساب. رسوم التوصيل منفصلة."},
+    cartStepsNote:{en:"Pay the full order total in cash when it is delivered.", ar:"ادفع إجمالي الطلب نقداً عند الاستلام."},
+    codDepositDetail:{en:"Pay the 50% deposit of {deposit} by InstaPay or Vodafone Cash and upload proof. Pay the remaining {balance} in cash on delivery. Delivery is included in the shown order total.",ar:"ادفع مقدم 50٪ بقيمة {deposit} بإنستاباي أو فودافون كاش وارفع إثبات التحويل. ادفع الباقي {balance} نقداً عند الاستلام. رسوم التوصيل مضافة لإجمالي الطلب المعروض."},
     codNoDepositDetail:{en:"No deposit is required for this order. Pay the full product total of {balance} on delivery. Delivery is charged separately.",ar:"لا يلزم مقدم لهذا الطلب. يُدفع إجمالي المنتجات {balance} عند الاستلام. رسوم التوصيل منفصلة."},
     reviewsSummary:{en:"Customer reviews",ar:"آراء العملاء"},
     reviewsCta:{en:"See customer reviews",ar:"عرض آراء العملاء"},
@@ -1967,7 +1980,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     const details = hasItems && cartStep === 'details';
     $('checkoutFields').classList.toggle('hidden', !details);
     $('cartStepsNote').classList.toggle('hidden', !details);
-    $('cartStepsNote').textContent = selectedMethod() !== 'cod' ? T(selectedWallet()==='vodafone' ? 'cartStepsVf' : 'cartStepsIp') : T('cartStepsNote');
+    $('cartStepsNote').textContent = selectedMethod() !== 'cod' ? T(selectedWallet()==='vodafone' ? 'cartStepsVf' : 'cartStepsIp') : selectedPlan()==='half' ? T('codDepositSteps') : T('cartStepsNote');
     const codSelected = selectedMethod() === 'cod';
     const depositNote = $('codDepositNote');
     depositNote.textContent = T('codDepositWhy');
@@ -1983,6 +1996,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     if(viewOrder){
       const vo = orders.find(x => x.number === viewOrder);
       if(vo){
+        $('cartDeliveryEstimator').classList.add('hidden');
         $('cartTitle').textContent = P('title');
         wrap.innerHTML = orderPanelHtml(vo);
         $('checkoutFields').classList.add('hidden'); $('cartFooter').classList.add('hidden');
@@ -1993,6 +2007,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     $('cartTitle').textContent = T('cartTitle');
     const ids = Object.keys(cart).filter(id=>cart[id]>0);
     const items = ids.map(id => products.find(x=>x.id===id)).filter(Boolean);
+    $('cartDeliveryEstimator').classList.toggle('hidden', items.length===0);
     if(productsLoaded) syncNames();
 
     if(!productsLoaded && ids.length){
@@ -2068,7 +2083,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     }
     const r = e.target.closest('.rmBtn');
     if(r){ delete cart[r.dataset.id]; cartNotice = ''; saveCart(); updateCartBadge(); renderCart(); return; }
-    if(e.target.closest('#cartShopBtn, #cartContinue')){ lastOrder = null; closeCart(); renderCart(); goTo('shop'); }
+    if(e.target.closest('#cartShopBtn, #cartContinue')){ continueShopping(); }
   });
   $('cartItems').addEventListener('input', e => {
     const t = e.target && e.target.closest ? e.target.closest('.nameInp') : null;
@@ -2215,9 +2230,27 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
       return {name, qty, price};
     });
   }
+  function continueShopping(){
+    lastOrder = null; viewOrder = null;
+    const receipt=$('receiptOverlay');
+    if(receipt){receipt.classList.add('hidden');receipt.classList.remove('flex');receipt.setAttribute('aria-hidden','true');}
+    document.body.classList.remove('receipt-open');
+    if(cartOpen) closeCart(); else syncLock();
+    const shop=$('shop'), heading=$('shopHeading'), root=document.documentElement;
+    const oldBehavior=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    if(shop){
+      const header=document.querySelector('.site-header');
+      const top=Math.max(0,window.scrollY+shop.getBoundingClientRect().top-(header?.getBoundingClientRect().height||0)-8);
+      try{window.scrollTo({top,behavior:'auto'});}catch(_){window.scrollTo(0,top);}
+    }
+    requestAnimationFrame(()=>{root.style.scrollBehavior=oldBehavior;if(heading)heading.focus({preventScroll:true});});
+  }
+
   function showReceipt(data, isPaid){
     const lang = getLang(), items = receiptRows(data.items), total = Number(data.total) || 0;
     const method = ['instapay','vodafone'].includes(data.method) ? data.method : 'cod';
+    const depositMethod = method==='cod' && data.plan==='half' && ['instapay','vodafone'].includes(data.depositMethod) ? data.depositMethod : null;
     const amountDue = Number(data.amountDue ?? total) || 0;
     const remaining = Math.max(0,total-amountDue);
     const depositConfirmed = isPaid && data.plan === 'half' && remaining > 0;
@@ -2229,7 +2262,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
       <div id="receiptPaper">
       <button id="receiptClose" type="button" class="icon-btn" aria-label="${lang==='ar'?'إغلاق':'Close'}" style="position:absolute;top:.45rem;inset-inline-end:.45rem;width:34px;height:34px;background:#fff;">×</button>
       <p class="text-center text-[11px] tracking-[.24em] font-semibold sub mb-2">PRINTFY 3D · CAIRO</p>
-      <div class="receipt-confirmation ${method==='cod'?'receipt-confirmation-cod':'receipt-confirmation-transfer'}" role="status"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full" style="background:rgba(255,255,255,.12);color:#f3a089;">${ICON_CHECK}</span><span class="receipt-status-pill">${RT('orderReceived')}</span><span class="receipt-success-mark" aria-hidden="true">${ICON_CHECK}</span><h3>${RT('received')}</h3><p>${method==='cod'?(data.plan==='half'?T('codHalfHint'):RT('codReceivedBody')):data.proofSubmitted?T('checkoutProofPending'):RT('receivedBody')}</p></div>
+      <div class="receipt-confirmation ${method==='cod'?'receipt-confirmation-cod':'receipt-confirmation-transfer'}" role="status"><span class="inline-flex items-center justify-center w-11 h-11 rounded-full" style="background:rgba(255,255,255,.12);color:#f3a089;">${ICON_CHECK}</span><span class="receipt-status-pill">${RT('orderReceived')}</span><span class="receipt-success-mark" aria-hidden="true">${ICON_CHECK}</span><h3>${RT('received')}</h3><p>${data.proofSubmitted?T('checkoutProofPending'):method==='cod'?(depositMethod?T('codHalfHint'):RT('codReceivedBody')):RT('receivedBody')}</p></div>
       <hr class="receipt-rule"><h2 id="receiptTitle" class="text-center text-2xl font-extrabold tracking-wide">${RT('title')}</h2>
       <p class="text-center text-xs sub mt-2">${RT('order')}: <strong dir="ltr">${esc(data.number || '')}</strong></p>
       <p class="text-center text-[11px] font-bold mt-3" style="color:${isPaid?'var(--ok)':method==='instapay'?'#946200':'var(--brand-text)'}">${data.proofSubmitted?T('checkoutProofPending'):state}</p>
@@ -2238,17 +2271,17 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
       ${Number.isFinite(Number(data.deliveryFee))?'<div class="receipt-row text-sm"><span>'+RT('deliveryFee')+'</span><span>'+fmt(Number(data.deliveryFee))+'</span></div>':''}
       <div class="receipt-row text-sm font-bold"><span>${method==='cod'?(data.plan==='half'?RT('codDepositDue'):RT('codOnDelivery')):RT('payNow')}</span><span class="receipt-price-count" data-count-up="${amountDue}" aria-label="${esc(fmt(amountDue))}">0 ${cur()}</span></div>
       ${remaining>0?`<div class="receipt-row text-sm"><span>${RT('remaining')}</span><span>${fmt(remaining)}</span></div>`:''}
-      <div class="receipt-row text-xs sub"><span>${method==='vodafone'?RT('vodafone'):method==='instapay'?RT('instapay'):RT('cod')}</span><span></span></div>
+      <div class="receipt-row text-xs sub"><span>${depositMethod?RT('cod')+' + '+RT(depositMethod):method==='vodafone'?RT('vodafone'):method==='instapay'?RT('instapay'):RT('cod')}</span><span></span></div>
       <hr class="receipt-rule"><p class="text-center font-extrabold text-xl tracking-wide mt-5">${RT('thanks')}</p><div class="receipt-barcode" aria-hidden="true"></div>
       <section class="receipt-contact-card"><p class="font-bold mb-2">${T('receiptHelp')}</p><a href="${esc(data.whatsappUrl||('https://wa.me/'+WHATSAPP_ORDER+'?text='+encodeURIComponent((lang==='ar'?'استفسار عن الطلب ':'Question about order ')+(data.number||''))))}" target="_blank" rel="noopener noreferrer">${data.whatsappUrl?T('receiptConfirmWhatsApp'):T('receiptWhatsApp')}</a><a href="mailto:printify3d.eg@gmail.com">${T('receiptEmail')}</a></section>
-      ${method!=='cod'&&!isPaid&&!data.proofSubmitted?`<section id="receiptProofUploadCard" class="proof-upload-card space-y-3 mt-5" aria-labelledby="receiptProofTitle"><div><p id="receiptProofTitle" class="field-label mb-1">${RT('uploadProof')}</p><p class="text-sm sub">${P('uploadHint')}</p></div><input id="receiptProofFile" type="file" accept="image/png,image/jpeg,image/webp" class="proof-file-input" aria-label="${RT('uploadProof')}" aria-describedby="receiptProofError"><div class="proof-preview hidden" aria-live="polite"><img alt=""><p class="text-sm"><span class="sub">${P('selectedFile')}:</span> <strong></strong></p></div><p id="receiptProofError" role="alert" aria-live="assertive" class="hidden text-sm font-medium" style="color:var(--brand-text);"></p><p data-proof-success role="status" class="hidden text-sm font-semibold" style="color:var(--ok);"></p><button id="receiptProofSubmit" type="button" class="btn-primary btn-lg w-full" data-number="${esc(data.number||'')}">${P('submit')}</button></section>`:''}
+      ${(method!=='cod'||depositMethod)&&!isPaid&&!data.proofSubmitted?`<section id="receiptProofUploadCard" class="proof-upload-card space-y-3 mt-5" aria-labelledby="receiptProofTitle"><div><p id="receiptProofTitle" class="field-label mb-1">${RT('uploadProof')}</p><p class="text-sm sub">${P('uploadHint')}</p></div><input id="receiptProofFile" type="file" accept="image/png,image/jpeg,image/webp" class="proof-file-input" aria-label="${RT('uploadProof')}" aria-describedby="receiptProofError"><div class="proof-preview hidden" aria-live="polite"><img alt=""><p class="text-sm"><span class="sub">${P('selectedFile')}:</span> <strong></strong></p></div><p id="receiptProofError" role="alert" aria-live="assertive" class="hidden text-sm font-medium" style="color:var(--brand-text);"></p><p data-proof-success role="status" class="hidden text-sm font-semibold" style="color:var(--ok);"></p><button id="receiptProofSubmit" type="button" class="btn-primary btn-lg w-full" data-number="${esc(data.number||'')}">${P('submit')}</button></section>`:''}
       <button id="receiptPrint" type="button" class="btn-outline btn-lg w-full mt-3 receipt-action">${RT('printReceipt')}</button>
       <button id="receiptContinue" type="button" class="btn-outline btn-lg w-full mt-3 receipt-action">${RT('close')}</button>
       </div>
     </div>`;
     const overlay = $('receiptOverlay'), returnFocus = document.activeElement; overlay.classList.remove('hidden'); overlay.classList.add('flex'); overlay.setAttribute('aria-hidden','false');
     document.body.classList.add('receipt-open'); syncLock();
-    const close = () => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); overlay.setAttribute('aria-hidden','true'); document.body.classList.remove('receipt-open'); syncLock(); if(cartOpen) closeCart(); goTo('shop'); const shopHeading=$('shopHeading'); if(shopHeading) shopHeading.focus({preventScroll:true}); else if(returnFocus && returnFocus.focus && returnFocus.offsetParent!==null) returnFocus.focus(); };
+    const close = () => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); overlay.setAttribute('aria-hidden','true'); document.body.classList.remove('receipt-open'); continueShopping(); };
     $('receiptClose').addEventListener('click', close); $('receiptContinue').addEventListener('click', close);
     $('receiptPrint').addEventListener('click', () => window.print());
     const receiptProofSubmit=$('receiptProofSubmit'); if(receiptProofSubmit) receiptProofSubmit.addEventListener('click',()=>onProofSubmit(receiptProofSubmit));
@@ -2416,9 +2449,15 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
   // One idempotency key per cart contents: if the request is retried or double-submitted (or the
   // response is lost), the server returns the SAME order instead of creating another one.
   let checkoutKey = null, checkoutKeySig = '', checkoutBusy = false;
-  function cartSig(){return Object.keys(cart).sort().map(id=>id+':'+cart[id]).join(',')+'|'+selectedMethod()+'|'+selectedPlan()+'|'+JSON.stringify(cartNames);}
+  function cartSig(){return Object.keys(cart).sort().map(id=>id+':'+cart[id]).join(',')+'|'+selectedMethod()+'|'+selectedPlan()+'|'+(selectedMethod()==='cod'&&selectedPlan()==='half'?selectedWallet():'')+'|'+JSON.stringify(cartNames);}
   function selectedMethod(){ const r = document.querySelector('input[name="payMethod"]:checked'); return r && ['instapay','vodafone'].includes(r.value) ? r.value : 'cod'; }
-  function selectedWallet(){ return selectedMethod() === 'vodafone' ? 'vodafone' : 'instapay'; }
+  function selectedWallet(){
+    if(selectedMethod()==='cod' && selectedPlan()==='half'){
+      const deposit=document.querySelector('input[name="codDepositWallet"]:checked');
+      return deposit && deposit.value==='vodafone' ? 'vodafone' : 'instapay';
+    }
+    return selectedMethod()==='vodafone' ? 'vodafone' : 'instapay';
+  }
   function selectedPlan(){ const r=document.querySelector('input[name="transferPlan"]:checked'); return r && r.value === 'half' ? 'half' : 'full'; }
   function syncTransferPlan(){
     const field=$('transferPlanField'); if(!field) return;
@@ -2434,12 +2473,22 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     $('transferHalfHint').textContent=cod?T('codHalfHint'):T('transferHalfHint');
     const fee=Number.isFinite(selectedDelivery.fee)?selectedDelivery.fee:0;
     const total=cartTotal()+fee;
-    const due=selectedPlan()==='half'?Math.round(total/2):total;
+    const due=selectedPlan()==='half'?Math.round(total*50)/100:total;
+    const codDeposit=cod&&selectedPlan()==='half';
+    const walletField=$('codDepositWalletField');
+    if(walletField) walletField.classList.toggle('hidden',!codDeposit);
     const summary=$('transferAmountSummary');
     if(summary) summary.textContent=cod
       ? (selectedPlan()==='half'?T('codHalfSummary'):T('codFullSummary')).replace('{due}',fmt(due)).replace('{total}',fmt(total)).replace('{balance}',fmt(Math.max(0,total-due)))
       : T('transferAmountSummary').replace('{due}',fmt(due)).replace('{total}',fmt(total)).replace('{balance}',fmt(Math.max(0,total-due)));
-    const proof=$('checkoutProofSection'),account=$('checkoutProofAccount'),open=$('checkoutProofOpen');if(proof)proof.classList.toggle('hidden',!transfer);if(account)account.textContent=selectedWallet()==='vodafone'?VODAFONE_NUMBER:INSTAPAY_HANDLE;if(open){open.classList.toggle('hidden',selectedWallet()==='vodafone');open.href=INSTAPAY_LINK;}
+    const wallet=selectedWallet(),proof=$('checkoutProofSection'),account=$('checkoutProofAccount'),open=$('checkoutProofOpen');
+    if(proof) proof.classList.toggle('hidden',!(transfer||codDeposit));
+    if(account) account.textContent=wallet==='vodafone'?VODAFONE_NUMBER:INSTAPAY_HANDLE;
+    if(open){open.classList.toggle('hidden',wallet==='vodafone');open.href=INSTAPAY_LINK;}
+    const proofTitle=$('checkoutProofTitle'),proofInstructions=$('checkoutProofInstructions');
+    if(proofTitle) proofTitle.textContent=T(codDeposit?'codDepositProofTitle':'checkoutProofTitle');
+    if(proofInstructions) proofInstructions.textContent=T(codDeposit?'codDepositWalletHint':'checkoutProofInstructions');
+    const proofFile=$('checkoutProofFile'); if(proofFile) proofFile.required=transfer||codDeposit;
   }
   const CHECKOUT_KEY_STORAGE = 'printify3d_checkout_request';
   function keyForCart(){
@@ -2505,9 +2554,11 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
     }
     const method = selectedMethod();
     let transferProofFile=null;
-    if(method!=='cod'){const input=$('checkoutProofFile'),file=input&&input.files&&input.files[0],err=$('checkoutProofError');const typeOk=file&&(['image/png','image/jpeg','image/webp'].includes(file.type)||(!file.type&&/\\.(png|jpe?g|webp)$/i.test(file.name)));if(!file){err.textContent=T('checkoutProofNoFile');err.classList.remove('hidden');input?.focus();input?.scrollIntoView({block:'center',behavior:'smooth'});return;}if(!typeOk||file.size>MAX_PROOF_BYTES){err.textContent=T('checkoutProofBadFile');err.classList.remove('hidden');input.focus();return;}err.classList.add('hidden');transferProofFile=file;}
-    const wallet = method === 'instapay' ? selectedWallet() : null;
-    // The server treats Vodafone Cash exactly like InstaPay (proof upload + admin review). The note tells the admin which wallet to check.
+    const codDeposit = method==='cod' && selectedPlan()==='half';
+    const wallet = method==='cod' ? (codDeposit ? selectedWallet() : null) : selectedWallet();
+    const proofRequired = method!=='cod' || codDeposit;
+    if(proofRequired){const input=$('checkoutProofFile'),file=input&&input.files&&input.files[0],err=$('checkoutProofError');const typeOk=file&&(['image/png','image/jpeg','image/webp'].includes(file.type)||(!file.type&&/\\.(png|jpe?g|webp)$/i.test(file.name)));if(!file){err.textContent=T('checkoutProofNoFile');err.classList.remove('hidden');input?.focus();input?.scrollIntoView({block:'center',behavior:'smooth'});return;}if(!typeOk||file.size>MAX_PROOF_BYTES){err.textContent=T('checkoutProofBadFile');err.classList.remove('hidden');input.focus();return;}err.classList.add('hidden');transferProofFile=file;}
+    // Wallet deposits are reviewed before production. COD is still collected for the remaining balance.
     if(wallet === 'vodafone'){ deliveryNotes = ('[Wallet: Vodafone Cash]' + (deliveryNotes ? ' | ' + deliveryNotes : '')).slice(0, NOTES_MAX); }
     const payload = {
       name, mobile, whatsapp: mobile,
@@ -2518,7 +2569,8 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
       items: ids.map(id => ({ product_id: Number(id), qty: cart[id] })),
       client_request_id: keyForCart(),
       payment_method: method,          // 'cod' | 'instapay' | 'vodafone'
-      payment_plan: selectedPlan(), // COD can also request a 50% deposit
+      payment_plan: selectedPlan(),
+      deposit_payment_method: codDeposit ? wallet : null,
     };
 
     const btn = this;
@@ -2535,11 +2587,11 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
         confirmedOrderNumber = String(d.order_number);
         // Handle transfer orders before WhatsApp formatting or other optional presentation work.
         // Save the server token immediately so a receipt/UI issue cannot lose access to proof upload.
-        if(method !== 'cod' && d.payment && d.payment.order_token){
+        if(d.payment && d.payment.order_token){
           const orderNo=String(d.order_number),amt=Number(d.payment.amount),total=Number(d.payment.total)||Number(d.grand_total)||amt;
-          const plan=d.payment.plan==='half'?'half':'full',wallet=d.payment.method==='vodafone'?'vodafone':'instapay';
+          const plan=d.payment.plan==='half'?'half':'full',wallet=d.payment.method==='vodafone'?'vodafone':'instapay',deliveryMethod=d.payment.delivery_method==='cod'?'cod':method;
           const receiptItems=(Array.isArray(d.items)?d.items:[]).map(it=>({name:String(it.name||'Item'),qty:Math.max(1,Number(it.qty)||1),price:Math.max(0,Number(it.price)||0)})).slice(0,50);
-          const proofOrder={number:orderNo,token:String(d.payment.order_token),amount:amt,wallet,paymentPlan:plan,state:'awaiting_proof',receipt:{items:receiptItems,total,amountDue:amt,plan,method:wallet},wa:'https://wa.me/'+WHATSAPP_ORDER+'?text='+encodeURIComponent((lang==='ar'?'طلب تحويل رقم ':'Transfer order ')+orderNo)};
+          const proofOrder={number:orderNo,token:String(d.payment.order_token),amount:amt,wallet,paymentPlan:plan,state:'awaiting_proof',receipt:{items:receiptItems,total,amountDue:amt,plan,method:deliveryMethod,depositMethod:deliveryMethod==='cod'?wallet:null},wa:'https://wa.me/'+WHATSAPP_ORDER+'?text='+encodeURIComponent((lang==='ar'?'طلب تحويل رقم ':'Transfer order ')+orderNo)};
           addOrder(proofOrder);
           // This idempotent order is now saved locally. Clear its cart so refresh/recovery cannot duplicate it.
           viewOrder=orderNo;cart={};cartStep='cart';cartNotice='';saveCart();updateCartBadge();clearCheckoutKey();
@@ -2552,7 +2604,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
           }catch(proofError){console.warn('Payment proof upload needs retry',proofError);}
           try{
             renderBanner();renderCart();
-            showReceipt({number:orderNo,items:receiptItems,total,amountDue:amt,plan,method:wallet,wallet,proofSubmitted},false);
+            showReceipt({number:orderNo,items:receiptItems,total,amountDue:amt,plan,method:deliveryMethod,depositMethod:deliveryMethod==='cod'?wallet:null,wallet,proofSubmitted},false);
           }catch(receiptError){
             console.error('Receipt display failed; keeping payment proof panel open',receiptError);
             viewOrder=orderNo;renderCart();renderBanner();
@@ -2565,7 +2617,7 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
         const lines=Array.isArray(d.items)&&d.items.length?d.items.map(it=>String(it.name||'Item')+' x'+it.qty+' - '+(Number(it.price)*Number(it.qty))+' EGP'):ids.map(id=>{const p=products.find(x=>x.id===id);return p?p[lang].name+' x'+cart[id]:'Item x'+cart[id];});
         const productSubtotal=Array.isArray(d.items)&&d.items.length?d.items.reduce((sum,it)=>sum+(Number(it.price)||0)*(Number(it.qty)||0),0):(d.subtotal!=null&&Number.isFinite(Number(d.subtotal))?Number(d.subtotal):cartTotal());
         const depositDue=method==='cod'&&(selectedPlan()==='half'||productSubtotal>300||ids.some(id=>products.some(p=>p.id===id&&p.customizable)));
-        const depositAmount=depositDue?Math.round(Number(d.grand_total||0)/2):0;
+        const depositAmount=depositDue?Math.round(Number(d.grand_total||0)*50)/100:0;
         codPaymentLines=method==='cod'?[...(depositDue?[lang==='ar'?'مقدم 50٪ مطلوب قبل التصنيع: '+fmt(depositAmount):'50% deposit due before production: '+fmt(depositAmount),lang==='ar'?'المتبقي عند الاستلام: '+fmt(Number(d.grand_total||0)-depositAmount):'Remaining balance due on delivery: '+fmt(Number(d.grand_total||0)-depositAmount)]:[lang==='ar'?'الإجمالي بالكامل مستحق عند الاستلام: '+fmt(d.grand_total):'Full order total due on delivery: '+fmt(d.grand_total)])]:[];
         const waText=[waLabel,'',orderLabel+': '+d.order_number,'',...lines,...nameWa,'',(lang==='ar'?'إجمالي المنتجات: ':'Products subtotal: ')+fmt(Number.isFinite(Number(d.subtotal))?Number(d.subtotal):productSubtotal),(lang==='ar'?'رسوم التوصيل: ':'Delivery fee: ')+fmt(deliveryAmount),(lang==='ar'?'الإجمالي شامل التوصيل: ':'Total including delivery: ')+fmt(d.grand_total),...codPaymentLines].join('\\n');
         const waUrl='https://wa.me/'+WHATSAPP_ORDER+'?text='+encodeURIComponent(waText);
@@ -3036,7 +3088,8 @@ html[dir=rtl] #customJourney .custom-journey-number{letter-spacing:0}
   window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
 
   document.querySelectorAll('input[name="payMethod"]').forEach(r => r.addEventListener('change', () => { applyCartStep(); syncTransferPlan(); }));
-  document.querySelectorAll('input[name="transferPlan"]').forEach(r => r.addEventListener('change', () => { syncTransferPlan(); clearCheckoutKey(); }));
+  document.querySelectorAll('input[name="transferPlan"]').forEach(r => r.addEventListener('change', () => { applyCartStep(); syncTransferPlan(); clearCheckoutKey(); }));
+  document.querySelectorAll('input[name="codDepositWallet"]').forEach(r => r.addEventListener('change', () => { syncTransferPlan(); clearCheckoutKey(); }));
   document.addEventListener('change',e=>{if(e.target?.id!=='checkoutProofFile')return;const f=e.target.files?.[0],err=$('checkoutProofError'),preview=$('checkoutProofPreview');err?.classList.add('hidden');if(!f){preview?.classList.add('hidden');return;}const ok=['image/png','image/jpeg','image/webp'].includes(f.type)||(!f.type&&/\\.(png|jpe?g|webp)$/i.test(f.name));if(!ok||f.size>MAX_PROOF_BYTES){err.textContent=T('checkoutProofBadFile');err.classList.remove('hidden');preview.classList.add('hidden');return;}if(window.checkoutProofPreviewUrl)URL.revokeObjectURL(window.checkoutProofPreviewUrl);window.checkoutProofPreviewUrl=URL.createObjectURL(f);$('checkoutProofPreviewImage').src=window.checkoutProofPreviewUrl;$('checkoutProofPreviewImage').alt=f.name;$('checkoutProofFileName').textContent=f.name;preview.classList.remove('hidden');});
 
   // ---- Init ----
