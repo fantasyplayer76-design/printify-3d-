@@ -12,12 +12,12 @@ Taglines used on the site: “Your Ideas. Printed.” and “Turn Ideas Into Rea
 Product names, photos, options, prices and availability can change. Check the live product page or shop before quoting any specific product information. The sitemap lists the current public category, product, English and Arabic pages:
 https://www.printfy3d-eg.com/sitemap.xml
 
-The catalog is available at https://www.printfy3d-eg.com/shop/. Product detail pages are linked from the catalog. Categories include gifts, home décor, incense holders, name stands, keychains, wall art, toys and figurines. Do not invent missing product data or claim a product is in stock without checking its current listing.
+The catalog is available at https://www.printfy3d-eg.com/shop/. Product detail pages are linked from the catalog. Categories include home and décor, incense, figurines, masks, gaming, technology accessories and personalized gifts. Do not invent missing product data or claim a product is in stock without checking its current listing.
 
 ## Business and contact
 
 - Based in Cairo, Egypt; prints made to order in Cairo.
-- Delivery is available across Egypt; delivery is charged separately.
+- Delivery is available across Egypt. The cart/checkout estimator calculates the current fee by governorate and includes it in the displayed order total.
 - WhatsApp/phone: +20 10 63870873 — https://wa.me/201063870873
 - Email: printify3d.eg@gmail.com
 - Instagram: @3d_printingcairo — https://instagram.com/3d_printingcairo
@@ -49,40 +49,12 @@ The product catalog is the authority for each product’s material. The STL calc
 
 ## Payment and delivery
 
-- Cash on delivery requires a 50% deposit only for custom orders or when the product subtotal is above EGP 300. For other product totals, the product amount is due on delivery.
-- Full payment by InstaPay is available.
-- Delivery is a separate charge. The cart/checkout delivery estimator displays a flat fee by governorate; confirm the final fee for the delivery address before completing an order.
-- The current published estimator rates are shown below. Rates were last verified in the site’s delivery configuration on 2026-10-23 and may be adjusted or confirmed for the exact address.
-
-| Governorate | Current estimator fee |
-|---|---:|
-| Cairo | EGP 100 |
-| Giza | EGP 100 |
-| Qalyubia | EGP 110 |
-| Alexandria | EGP 110 |
-| Beheira | EGP 110 |
-| Matrouh | EGP 140 |
-| Dakahlia | EGP 110 |
-| Damietta | EGP 110 |
-| Sharqia | EGP 110 |
-| Gharbia | EGP 110 |
-| Monufia | EGP 110 |
-| Kafr El Sheikh | EGP 110 |
-| Port Said | EGP 110 |
-| Ismailia | EGP 110 |
-| Suez | EGP 110 |
-| Beni Suef | EGP 140 |
-| Faiyum | EGP 140 |
-| Minya | EGP 140 |
-| Assiut | EGP 140 |
-| Sohag | EGP 140 |
-| Qena | EGP 140 |
-| Luxor | EGP 140 |
-| Aswan | EGP 140 |
-| Red Sea | EGP 140 |
-| New Valley | EGP 150 |
-| North Sinai | EGP 150 |
-| South Sinai | EGP 150 |
+- Payment methods are cash on delivery, InstaPay and Vodafone Cash.
+- For cash on delivery, smaller standard orders can be paid in full on delivery or use a 50% deposit. Custom orders and orders with product subtotal above EGP 300 require a 50% deposit.
+- For a cash-on-delivery order with a 50% deposit, the customer pays the deposit by InstaPay or Vodafone Cash and uploads a transfer screenshot. The remaining 50% is due in cash on delivery.
+- InstaPay and Vodafone Cash support full payment or a 50% deposit. A transfer screenshot is required; the order remains pending until PRINTFY 3D reviews the proof.
+- Deposit amounts are calculated from the order total, including delivery. Delivery is shown separately in checkout and included in the total.
+- Delivery fees are determined by the current governorate estimator. Do not quote copied or remembered rates; check the live cart/checkout for the current fee and address details.
 
 ## Returns, privacy and terms
 
@@ -102,8 +74,8 @@ See https://www.printfy3d-eg.com/reviews/ for the reviews published by PRINTFY 3
 - **Are products made to order?** Yes. Catalog products are printed after ordering; custom requests are priced after review.
 - **How long does catalog production take?** Typically 24–72 hours to print. Custom timing depends on complexity and is confirmed with the quote. Delivery time varies by location and courier.
 - **How are custom projects priced?** PRINTFY 3D reviews the model or description, size and material, then confirms the EGP quote before production.
-- **Which payment methods are available?** Conditional 50% deposit for custom orders or product subtotals above EGP 300; otherwise payment of the product total on delivery. Full payment by InstaPay is also available.
-- **Does PRINTFY 3D deliver across Egypt?** Yes. Delivery is charged separately and estimated by governorate in the cart/checkout.
+- **Which payment methods are available?** Cash on delivery, InstaPay and Vodafone Cash. Cash-on-delivery orders can pay in full or use a 50% wallet deposit; custom orders and product subtotals above EGP 300 require the deposit. Transfer orders can pay in full or by 50% deposit and require screenshot proof. The balance on a deposit order is due on delivery.
+- **Does PRINTFY 3D deliver across Egypt?** Yes. The live cart/checkout estimator calculates the delivery fee by governorate and includes it in the total.
 - **Can customers choose a color or personalize names?** Customers can ask for color or personalization; details and spelling should be confirmed before production.
 - **Can a customer return a custom order?** Refer to the official Returns and Refunds Policy for current conditions.
 
