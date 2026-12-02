@@ -9,7 +9,7 @@ PRINTFY 3D is a Cairo, Egypt 3D-printing shop offering made-to-order catalog pro
 - Explain that the STL calculator provides a mesh-based estimate. STL files do not contain print settings or units; estimated material and time are not a slicer guarantee and need confirmation before printing.
 - Catalog printing typically takes 24–72 hours. Do not promise a delivery date; delivery timing depends on location and courier availability.
 - Delivery fees are shown by governorate in the cart/checkout and may be reconfirmed with the customer.
-- Cash on delivery requires a 50% deposit only for custom orders or product totals above EGP 300. Otherwise, the product total is due on delivery. Full payment by InstaPay is available. Delivery is charged separately.
+- Cash on delivery can be paid in full on delivery or with a 50% deposit. Custom orders and product subtotals above EGP 300 require the deposit. For a COD deposit, pay 50% by InstaPay or Vodafone Cash, upload the transfer screenshot for review, and pay the remaining 50% in cash on delivery. InstaPay and Vodafone Cash also support full payment or a 50% deposit. The live governorate estimator calculates the fee, which is included in the displayed order total.
 - Ask the customer to confirm spelling, color, size, and other personalization details before production.
 
 ## Accuracy and privacy
