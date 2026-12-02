@@ -19,6 +19,12 @@
 - [الأسئلة الشائعة](https://www.printfy3d-eg.com/ar/faq/)
 - [تواصل معنا](https://www.printfy3d-eg.com/ar/contact/)
 
+## Ordering and payment
+- Cash on delivery, InstaPay and Vodafone Cash are supported.
+- InstaPay/Vodafone transfers support full payment or a 50% deposit with screenshot proof; proof is reviewed before payment is confirmed.
+- A COD order may be paid in full on delivery or use a 50% wallet deposit, with the balance due in cash at delivery. Custom orders and product subtotals above EGP 300 require the deposit.
+- Delivery is calculated by the live governorate estimator and included in the displayed order total.
+
 ## Policies and discovery
 - [Terms](https://www.printfy3d-eg.com/terms/)
 - [Privacy](https://www.printfy3d-eg.com/privacy/)
