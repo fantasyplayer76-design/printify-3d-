@@ -49,6 +49,66 @@
   ],
   "redirects": [
     {
+      "source": "/3d-printing-in-cairo",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/3d-printing-in-cairo/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/3d-printing-in-cairo",
+      "destination": "/?lang=ar",
+      "permanent": true
+    },
+    {
+      "source": "/ar/3d-printing-in-cairo/",
+      "destination": "/?lang=ar",
+      "permanent": true
+    },
+    {
+      "source": "/custom-3d-printing-egypt",
+      "destination": "/#custom",
+      "permanent": true
+    },
+    {
+      "source": "/custom-3d-printing-egypt/",
+      "destination": "/#custom",
+      "permanent": true
+    },
+    {
+      "source": "/ar/custom-3d-printing-egypt",
+      "destination": "/?lang=ar#custom",
+      "permanent": true
+    },
+    {
+      "source": "/ar/custom-3d-printing-egypt/",
+      "destination": "/?lang=ar#custom",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/#shop",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/#shop",
+      "permanent": true
+    },
+    {
+      "source": "/ar/shop",
+      "destination": "/?lang=ar#shop",
+      "permanent": true
+    },
+    {
+      "source": "/ar/shop/",
+      "destination": "/?lang=ar#shop",
+      "permanent": true
+    },
+    {
       "source": "/ar/shop/name-stands/",
       "destination": "/ar/shop/",
       "permanent": true
